@@ -1,0 +1,21 @@
+# data is downloaded at runtime via kagglehub
+data/*
+!data/README.md
+
+# python / jupyter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# AutoViML writes model/plot folders next to the notebook
+log_price/
+MW/
+AutoViML_*
+catboost_info/
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
