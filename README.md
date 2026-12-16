@@ -14,7 +14,7 @@ Each video covers a **code walkthrough** (cell by cell: what it does and why) an
 |---|---|---|
 | 1 | Part 1 (i): Tabular (NYC Airbnb) | [cmpe255-eda-tabular-nyc-airbnb](https://youtu.be/Ojygq6yaHCc) |
 | 2 | Part 1 (ii): Time series (PJM hourly energy) | [cmpe255-eda-timeseries-pjm-energy](https://youtu.be/l3WBCdiuQM8) |
-| 3 | Part 2: Agentic EDA (Claude Code) | _coming soon_ |
+| 3 | Part 2: Agentic EDA (Claude Code) | [cmpe255-eda-agentic-eda-claude-code](https://youtu.be/-5dZdT3dtiA) |
 
 ## Run it
 
