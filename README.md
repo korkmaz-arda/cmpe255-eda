@@ -72,7 +72,3 @@ cmpe255-eda/
 │   └── agent_run/                  # prompt, plan, transcripts, the agent's executed notebook
 └── reports/                        # ydata-profiling HTML reports (generated)
 ```
-
-## Use of AI tools
-
-A coding agent (Claude Code) was used to scaffold the Part 1 notebooks, and as the agent under study in Part 2. Every step is explained in the notebooks' markdown cells and in the walkthrough videos. Observations and conclusions were checked against the actual outputs. The videos are narrated with an AI voice (Kokoro TTS).
