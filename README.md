@@ -1,20 +1,21 @@
 # CMPE 255: EDA, Data Preparation & AutoML + Agentic EDA
 
-| Part | What | Where |
-|---|---|---|
-| **Part 1 (i)** | Tabular dataset (NYC Airbnb 2019): EDA, cleaning, imputation, anomaly removal, clustering, feature engineering and selection, AutoViML | [`part1/01_tabular_nyc_airbnb.ipynb`](part1/01_tabular_nyc_airbnb.ipynb) |
-| **Part 1 (ii)** | Time-series dataset (PJM East hourly load): the same pipeline, adapted for time series | [`part1/02_timeseries_pjm_energy.ipynb`](part1/02_timeseries_pjm_energy.ipynb) |
-| **Part 2** | Agentic EDA with an AI agent (Claude Code) | [`part2/`](part2/README.md) |
+## 🎥 Videos
 
-## 🎥 Video walkthroughs
+| Part 1 (i): Tabular (NYC Airbnb) | Part 1 (ii): Time series (PJM energy) | Part 2: Agentic EDA |
+|:---:|:---:|:---:|
+| [![Video 1](https://img.youtube.com/vi/Ojygq6yaHCc/hqdefault.jpg)](https://youtu.be/Ojygq6yaHCc) | [![Video 2](https://img.youtube.com/vi/l3WBCdiuQM8/hqdefault.jpg)](https://youtu.be/l3WBCdiuQM8) | [![Video 3](https://img.youtube.com/vi/-5dZdT3dtiA/hqdefault.jpg)](https://youtu.be/-5dZdT3dtiA) |
+| **▶ https://youtu.be/Ojygq6yaHCc** | **▶ https://youtu.be/l3WBCdiuQM8** | **▶ https://youtu.be/-5dZdT3dtiA** |
 
-Each video covers a **code walkthrough** (cell by cell: what it does and why) and the **user journey** (opening, running and reading the results end to end).
+Each video walks through the code cell by cell and the user journey end to end.
 
-| # | Video | Link |
-|---|---|---|
-| 1 | Part 1 (i): Tabular (NYC Airbnb) | [cmpe255-eda-tabular-nyc-airbnb](https://youtu.be/Ojygq6yaHCc) |
-| 2 | Part 1 (ii): Time series (PJM hourly energy) | [cmpe255-eda-timeseries-pjm-energy](https://youtu.be/l3WBCdiuQM8) |
-| 3 | Part 2: Agentic EDA (Claude Code) | [cmpe255-eda-agentic-eda-claude-code](https://youtu.be/-5dZdT3dtiA) |
+## Contents
+
+| Part | What | Where | Video |
+|---|---|---|---|
+| **Part 1 (i)** | Tabular dataset (NYC Airbnb 2019): EDA, cleaning, imputation, anomaly removal, clustering, feature engineering and selection, AutoViML | [`part1/01_tabular_nyc_airbnb.ipynb`](part1/01_tabular_nyc_airbnb.ipynb) | [▶ YouTube](https://youtu.be/Ojygq6yaHCc) |
+| **Part 1 (ii)** | Time-series dataset (PJM East hourly load): the same pipeline, adapted for time series | [`part1/02_timeseries_pjm_energy.ipynb`](part1/02_timeseries_pjm_energy.ipynb) | [▶ YouTube](https://youtu.be/l3WBCdiuQM8) |
+| **Part 2** | Agentic EDA with an AI agent (Claude Code) | [`part2/`](part2/README.md) | [▶ YouTube](https://youtu.be/-5dZdT3dtiA) |
 
 ## Run it
 
