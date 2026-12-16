@@ -4,7 +4,7 @@
 |---|---|---|
 | **Part 1 (i)** | Tabular dataset (NYC Airbnb 2019): EDA, cleaning, imputation, anomaly removal, clustering, feature engineering and selection, AutoViML | [`part1/01_tabular_nyc_airbnb.ipynb`](part1/01_tabular_nyc_airbnb.ipynb) |
 | **Part 1 (ii)** | Time-series dataset (PJM East hourly load): the same pipeline, adapted for time series | [`part1/02_timeseries_pjm_energy.ipynb`](part1/02_timeseries_pjm_energy.ipynb) |
-| **Part 2** | Agentic EDA with Databricks Agent Mode | [`part2/`](part2/README.md) |
+| **Part 2** | Agentic EDA with an AI agent (Claude Code) | [`part2/`](part2/README.md) |
 
 ## 🎥 Video walkthroughs
 
@@ -12,9 +12,9 @@ Each video covers a **code walkthrough** (cell by cell: what it does and why) an
 
 | # | Video | Link |
 |---|---|---|
-| 1 | Part 1 (i): Tabular (NYC Airbnb) | _TODO: add YouTube link_ |
-| 2 | Part 1 (ii): Time series (PJM hourly energy) | _TODO: add YouTube link_ |
-| 3 | Part 2: Agentic EDA (Databricks Agent Mode) | _TODO: add YouTube link_ |
+| 1 | Part 1 (i): Tabular (NYC Airbnb) | [cmpe255-eda-tabular-nyc-airbnb](https://youtu.be/Ojygq6yaHCc) |
+| 2 | Part 1 (ii): Time series (PJM hourly energy) | [cmpe255-eda-timeseries-pjm-energy](https://youtu.be/l3WBCdiuQM8) |
+| 3 | Part 2: Agentic EDA (Claude Code) | _coming soon_ |
 
 ## Run it
 
@@ -55,7 +55,7 @@ Both notebooks follow the same steps, as the assignment requires:
 
 ## Part 2: Agentic EDA
 
-Uses **Databricks Agent Mode** to run the EDA from plain-English prompts: the agent plans, writes and runs code, makes charts and fixes its own errors. The same Airbnb dataset is used so the agent's findings can be compared with the manual EDA. See [`part2/README.md`](part2/README.md) for the setup, the prompts used, and the agent-vs-manual comparison.
+An AI agent (**Claude Code**, run headless) does the whole EDA from one plain-English prompt: it writes a plan, writes and runs the code, draws charts, checks its own outputs and fixes its own errors, and returns an executed notebook with 7 key insights. The same Airbnb dataset is used so the agent's findings can be compared with the manual EDA. See [`part2/README.md`](part2/README.md) for the prompt, the plan, the full transcripts, the notebook and the agent-vs-manual comparison.
 
 ## Repository layout
 
@@ -68,10 +68,11 @@ cmpe255-eda/
 │   ├── 01_tabular_nyc_airbnb.ipynb
 │   └── 02_timeseries_pjm_energy.ipynb
 ├── part2/
-│   └── README.md                   # agent setup, prompts, exported notebook goes here
+│   ├── README.md                   # how the agent ran, agent vs manual comparison
+│   └── agent_run/                  # prompt, plan, transcripts, the agent's executed notebook
 └── reports/                        # ydata-profiling HTML reports (generated)
 ```
 
 ## Use of AI tools
 
-A coding agent (Claude Code) was used to scaffold the notebooks. Every step is explained in the notebook's markdown cells and in the walkthrough videos. Observations and conclusions were checked against the actual outputs.
+A coding agent (Claude Code) was used to scaffold the Part 1 notebooks, and as the agent under study in Part 2. Every step is explained in the notebooks' markdown cells and in the walkthrough videos. Observations and conclusions were checked against the actual outputs. The videos are narrated with an AI voice (Kokoro TTS).

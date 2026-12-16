@@ -1,70 +1,54 @@
-# Part 2: Agentic EDA with Databricks Agent Mode
+# Part 2: Agentic EDA with an AI agent (Claude Code)
 
-Instead of writing EDA code by hand (Part 1), here an **AI agent** does the exploratory data analysis. We describe what we want in plain English, and the agent:
+Instead of writing EDA code by hand (Part 1), an **AI agent** did the exploratory data analysis here. I gave it one plain-English prompt, and the agent:
 
-1. makes a plan,
-2. finds the data,
-3. writes and runs the code,
-4. draws charts,
-5. fixes its own errors,
-6. returns insights and a notebook we can rerun.
+1. wrote a plan ([`PLAN.md`](agent_run/PLAN.md)),
+2. wrote the analysis code and ran it,
+3. drew the charts and wrote a one-sentence takeaway under each one,
+4. diagnosed and fixed its own problems (a 40× slowdown from multi-threading, a column-index bug, a host rule that caught only one host, an overlapping chart title),
+5. returned a notebook that runs end to end, with the 7 key insights at the top.
 
-**Tool:** Databricks Assistant in **Agent mode** (the Data Science Agent), as covered in the class slides.
-Reference walkthrough: https://www.youtube.com/watch?v=E-TC-rj7t0Q
+**Tool:** Claude Code, run headless (`claude -p "<prompt>"`, model `claude-opus-5-5`). No analysis code was written by me.
+**Dataset:** the same NYC Airbnb 2019 data as Part 1 (i), so the results can be compared with the manual EDA in [`../part1/01_tabular_nyc_airbnb.ipynb`](../part1/01_tabular_nyc_airbnb.ipynb).
 
-**Dataset:** the same NYC Airbnb 2019 data as Part 1 (i), so the agent's findings can be compared directly with the manual EDA in [`../part1/01_tabular_nyc_airbnb.ipynb`](../part1/01_tabular_nyc_airbnb.ipynb).
-
----
-
-## Steps
-
-1. **Get a workspace:** sign up for Databricks Free Edition (or use your existing workspace).
-2. **Load the data:** download `AB_NYC_2019.csv` from [Kaggle](https://www.kaggle.com/datasets/dgomonov/new-york-city-airbnb-open-data). In Databricks, go to **Catalog → Add data → Create or modify table**, upload the CSV, and save it as a table (e.g. `workspace.default.ab_nyc_2019`).
-3. **Open a new notebook** and open the **Assistant** side panel. Switch it to **Agent mode**. Use **Planner** mode if available, so the plan is shown for approval before anything runs. That's the best practice from the slides.
-4. **Run the prompts below in order.** Approve or edit the agent's plan at each step.
-5. **Export the notebook:** File → Export → **IPython Notebook (.ipynb)** and **HTML**. Save both into this folder as `agentic_eda_airbnb.ipynb` / `agentic_eda_airbnb.html`.
-6. **Fill in the comparison table** at the bottom of this file.
-
-## Prompts
-
-> 1. *Explore the table `workspace.default.ab_nyc_2019`. Make a plan for a complete exploratory data analysis: data quality, missing values, distributions, outliers, and what drives `price`. Show me the plan before running anything.*
-
-> 2. *Run the plan. For every chart, add a one-sentence takeaway.*
-
-> 3. *Investigate missing values. Is the missingness in `reviews_per_month` and `last_review` random or explained by another column? Recommend an imputation strategy.*
-
-> 4. *Find anomalous listings (price, minimum_nights, host listing counts). Show them on a map and propose cleaning rules.*
-
-> 5. *Cluster listings by location and show the clusters on a map. How does price differ across clusters?*
-
-> 6. *Which features are most associated with price? Build a quick baseline model and report feature importance.*
-
-> 7. *Summarize the 7 most important insights as a markdown cell at the top of the notebook.*
-
-*Optional:* repeat prompts 1–2 on `PJME_hourly.csv` (the Part 1 time series) and ask about seasonality, missing hours and anomalies.
-
-## What to show in the video
-
-- The **user journey**: upload the data → open Agent mode → prompt → review the plan → watch the agent run → see an error it fixes on its own → final insights.
-- The **generated code**: scroll through the cells the agent wrote and explain what each one does.
-- **Agent vs manual:** what the agent found that matches Part 1, what it missed, and what it found that Part 1 didn't.
-
-## Agent vs. manual EDA (fill in after running)
-
-| Aspect | Manual (Part 1) | Agent (Part 2) |
-|---|---|---|
-| Time to first insights | | |
-| Missing-value cause found? | yes: missing ⇔ `number_of_reviews == 0` | |
-| Outliers / anomalies | IQR + Isolation Forest | |
-| Clustering | KMeans on lat/lon | |
-| Errors the agent fixed by itself | n/a | |
-| Insights it missed / added | | |
-
-## Files in this folder
+## Files
 
 | File | Contents |
 |---|---|
-| `README.md` | this guide |
-| `agentic_eda_airbnb.ipynb` | *(add)* notebook exported from Databricks |
-| `agentic_eda_airbnb.html` | *(add)* HTML export, with charts, viewable without Databricks |
-| `screenshots/` | *(optional)* screenshots of the plan and the agent's error fixes |
+| [`agent_run/PROMPT.txt`](agent_run/PROMPT.txt) | the prompt, my only input |
+| [`agent_run/PLAN.md`](agent_run/PLAN.md) | the agent's plan, written before any code |
+| [`agent_run/agentic_eda_airbnb.ipynb`](agent_run/agentic_eda_airbnb.ipynb) | the agent's executed notebook: 61 cells, 15 charts, 7 insights at the top |
+| [`agent_run/build_notebook.py`](agent_run/build_notebook.py), [`agent_run/takeaways.py`](agent_run/takeaways.py) | the scripts the agent wrote to generate the notebook |
+| [`agent_run/transcript_session1.md`](agent_run/transcript_session1.md) | full transcript, session 1: plan, first build, speed diagnosis (stopped by my 40-minute limit) |
+| [`agent_run/transcript_session2.md`](agent_run/transcript_session2.md) | full transcript, session 2: the same session resumed, then final runs, chart checks, verification and the final answer |
+
+The only change made to the agent's output: `$` signs in its markdown cells are escaped (`\$`), so that Jupyter and GitHub don't render text like "$191 vs $90" as math.
+
+## How it ran
+
+```bash
+claude -p "$(cat PROMPT.txt)" --permission-mode acceptEdits \
+  --allowedTools "Bash(python:*) Bash(jupyter:*) ... Read Write Edit Glob Grep TodoWrite" \
+  --output-format stream-json --verbose > transcript.jsonl
+# session 1 hit the 40-minute limit; resumed with:
+claude -p "Continue from where you left off ..." --resume <session-id> ...
+```
+
+## Agent vs. manual EDA
+
+| Aspect | Manual (Part 1) | Agent (Part 2) |
+|---|---|---|
+| Effort from me | wrote every cell | one prompt and one "continue" |
+| Time | hours | about 70 minutes of agent time over 2 sessions |
+| Cause of missing values found? | yes: missing ⇔ `number_of_reviews == 0` | yes, plus a formal test (a classifier predicts missingness with AUC 0.85, so the data is not MCAR) |
+| Imputation | `reviews_per_month` = 0, KNN for review recency, `has_reviews` flag | `reviews_per_month` = 0, `has_reviews` flag, sentinel value for recency |
+| Anomalies | IQR + Isolation Forest, 1,575 rows removed | rule-based flags within room type, shown on a map; drops only 262 rows, flags the rest |
+| Clustering | KMeans k = 8 on lat/lon | KMeans k = 12; notes that the silhouette is flat (no natural k) |
+| Model | AutoViML and baselines, R² 0.66–0.67 on log price | HistGradientBoosting, R² 0.66 on log price |
+| Errors fixed by itself | n/a | slowdown from multi-threading, a column-index bug, a weak host rule, an overlapping chart title |
+| Added insights | KNN vs median comparison | a commercial-host segment (38 hosts own 2,205 listings) and within-room-type price gaps |
+| Missed or not done | n/a | no AutoML (not asked for); needed a person to set the limits and check the result |
+
+## Video
+
+See the main [README](../README.md#-video-walkthroughs).
